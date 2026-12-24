@@ -664,6 +664,32 @@ input[type='range'].editorial-range::-webkit-slider-thumb:hover {
   }
 }
 
+@media (max-width: 760px) {
+  .landing-nav-links {
+    display: none !important;
+  }
+
+  .landing-nav-links + div {
+    gap: 6px;
+  }
+
+  .modal-card {
+    max-height: calc(100vh - 24px);
+    border-radius: 18px;
+    padding: 22px 18px;
+  }
+
+  .toast-stack {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .toast {
+    width: 100%;
+  }
+}
+
 /* Markdown-lite coach prose */
 .coach-prose p + p {
   margin-top: 10px;
