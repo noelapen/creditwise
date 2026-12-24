@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "CreditWise — Credit Health Companion",
+  "version": "1.0.0",
+  "description": "Read-only financial overview, upcoming EMI & bill alerts, credit utilisation notifications, and contextual guidance on supported bank websites. Never reads passwords, OTPs, or private bank pages.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "CreditWise",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.hdfcbank.com/*",
+        "https://*.onlinesbi.sbi/*",
+        "https://*.sbi.co.in/*",
+        "https://*.icicibank.com/*",
+        "https://*.axisbank.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

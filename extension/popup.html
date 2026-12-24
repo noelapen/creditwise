@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CreditWise</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="header">
+        <div class="brand">
+          <span class="glyph">C</span>
+          <div>
+            <div class="wordmark">CreditWise</div>
+            <div class="sub">Read-only companion</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="refreshBtn" class="icon-btn" title="Refresh overview" aria-label="Refresh">↻</button>
+          <button id="logoutBtn" class="icon-btn hidden" title="Sign out" aria-label="Sign out">⎋</button>
+        </div>
+      </header>
+
+      <div id="errorBox" class="error-box hidden"></div>
+
+      <!-- Signed-out View -->
+      <section id="authView" class="view">
+        <div class="forest-card">
+          <div class="mono-label lime">EDITORIAL CREDIT PULSE</div>
+          <h2>Stay calmly ahead of EMIs &amp; utilisation.</h2>
+          <p>Connect to your CreditWise API without ever sharing bank passwords, PINs, or OTPs.</p>
+          <button id="demoBtn" class="btn btn-lime full">Open Demo Workspace</button>
+        </div>
+
+        <form id="loginForm" class="login-form">
+          <div class="field">
+            <label for="emailInput">Email</label>
+            <input id="emailInput" type="email" placeholder="you@domain.com" required />
+          </div>
+          <div class="field">
+            <label for="passwordInput">Password</label>
+            <input id="passwordInput" type="password" placeholder="CreditWise password" required />
+          </div>
+          <button type="submit" class="btn btn-primary full">Sign In</button>
+        </form>
+
+        <details class="api-config">
+          <summary>Backend Endpoint Settings</summary>
+          <div class="field" style="margin-top:8px;">
+            <label for="apiUrlInput">API Base URL</label>
+            <input id="apiUrlInput" type="url" value="http://127.0.0.1:8000" />
+          </div>
+          <div class="field" style="margin-top:6px;">
+            <label for="webUrlInput">Dashboard URL</label>
+            <input id="webUrlInput" type="url" value="http://localhost:5173" />
+          </div>
+          <button id="saveUrlsBtn" type="button" class="btn btn-secondary full" style="margin-top:8px;">Save URLs</button>
+        </details>
+      </section>
+
+      <!-- Signed-in Overview View -->
+      <section id="dashboardView" class="view hidden">
+        <div id="simPill" class="sim-pill hidden">SIMULATED SAMPLE DATA</div>
+
+        <div class="forest-card compact">
+          <div class="metric-row">
+            <div>
+              <div class="mono-label">CREDIT HEALTH EST.</div>
+              <div class="big-num" id="scoreVal">—</div>
+              <div class="mini-note" id="scoreBand">—</div>
+            </div>
+            <div class="right-col">
+              <div class="mono-label">UTILISATION</div>
+              <div class="big-num lime-text" id="utilVal">—</div>
+              <div class="mini-note" id="utilTarget">Target &lt; 30%</div>
+            </div>
+          </div>
+          <div class="bar-track">
+            <div id="utilBar" class="bar-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="kpi-pair">
+          <div class="mini-card">
+            <div class="mono-label dark">LIQUID CASH</div>
+            <div class="kpi-val" id="cashVal">—</div>
+          </div>
+          <div class="mini-card">
+            <div class="mono-label dark">DUE IN 30D</div>
+            <div class="kpi-val" id="dueVal">—</div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <span class="mono-label dark">ALERTS &amp; REMINDERS</span>
+            <span id="alertCountBadge" class="count-pill">0</span>
+          </div>
+          <div id="alertsList" class="alerts-list">
+            <div class="empty-msg">All clear — no urgent alerts.</div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <span class="mono-label dark">UPCOMING PAYMENTS</span>
+          </div>
+          <div id="upcomingList" class="upcoming-list"></div>
+        </div>
+
+        <div class="footer-actions">
+          <button id="openDashboardBtn" class="btn btn-primary full">Open Full Dashboard ↗</button>
+        </div>
+        <div class="trust-line">Read-only · Zero bank scraping · Zero OTPs</div>
+      </section>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
